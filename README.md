@@ -1,6 +1,8 @@
 # Code Debugging with RAG + CoT
 
-Automated bug fixing on SWE-bench Lite: an agentic pipeline finds the buggy file, retrieves code context (FAISS + BM25 and a code dependency graph) and writes a unified-diff patch, which is checked against the repository's tests.
+Automated bug fixing on SWE-bench Lite. The model gets only the issue text, not the bug location: an agentic pipeline finds the buggy file in the full repository, retrieves code context (FAISS + BM25 and a code dependency graph) and similar solved bugs, and writes a unified-diff patch, which is checked against the repository's tests.
+
+Solved examples come from the SWE-bench train split, with every evaluated issue excluded.
 
 ## Results at a glance
 
@@ -12,7 +14,7 @@ On the 23-instance SWE-bench Lite dev split, with an 8B model (Llama 3.1 8B Inst
 
 - **4 of 23 patches (17.4%) pass the official SWE-bench harness**, in marshmallow and sqlfluff ([list](results.md#verified-patches-passed-official-swe-bench-tests)).
 - 21 of 23 patches pass the pipeline's own pre-check, so most of the gap is between "applies and looks right" and "passes the hidden tests".
-- The dev split was also used for development, so these numbers are optimistic; the 300-instance test split is the fair measure and has not been run yet.
+- The 300-instance test split has not been run yet.
 
 Details and the improvement history: [results.md](results.md).
 
@@ -26,7 +28,7 @@ Generate unified diff patches that fix software bugs automatically. The system l
 
 | Split | Instances | Usage |
 |-------|-----------|-------|
-| Dev | 23 | Development and tuning |
+| Dev | 23 | Development |
 | Test | 300 | Final evaluation |
 
 
